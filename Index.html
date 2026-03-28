@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sophie Martin | Soft Care Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fff9fb;
+      --surface: rgba(255,255,255,0.99);
+      --surface-2: #fff2f7;
+      --line: #efd7e2;
+      --text: #482c3b;
+      --muted: #856978;
+      --primary: #c76f95;
+      --primary-2: #ebb8cd;
+      --accent: #d78cab;
+      --shadow: 0 30px 80px rgba(182, 108, 145, 0.14);
+      --shadow-soft: 0 16px 36px rgba(182, 108, 145, 0.08);
+      --radius: 34px;
+      --container: 1200px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(109,178,234,0.20), transparent 26%),
+        radial-gradient(circle at left center, rgba(21,95,157,0.08), transparent 24%),
+        linear-gradient(180deg, #fbfdff 0%, #f2f7fc 100%);
+      line-height: 1.72;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.74);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(239,215,226,0.86);
+      box-shadow: 0 10px 30px rgba(182,108,145,0.05);
+    }
+
+    .nav {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      padding: 118px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(21,95,157,0.10);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      margin-bottom: 22px;
+      border: 1px solid rgba(21,95,157,0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.35rem, 6vw, 5.7rem);
+      line-height: 0.90;
+      letter-spacing: -0.065em;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      color: var(--primary);
+      font-size: clamp(1.12rem, 2vw, 1.46rem);
+      margin-bottom: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 1.06rem;
+      line-height: 1.82;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 30px 0 24px;
+    }
+
+    .btn {
+      min-height: 56px;
+      padding: 0 26px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 54px rgba(182,108,145,0.14);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: 0 20px 48px rgba(199,111,149,0.24);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.92);
+      color: var(--primary);
+      border-color: rgba(239,215,226,0.96);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card, .meta-card, .media-card, .contact-card, .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .meta-card {
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.99), rgba(255,242,247,0.82));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meta-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .meta-card span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .portrait-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(234,242,251,0.92));
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      box-shadow: 0 28px 68px rgba(18,47,78,0.14);
+      padding: 18px;
+    }
+
+    .portrait-media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #eef4fb, #dfeaf6);
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .section {
+      padding: 56px 0 94px;
+    }
+
+    .alt {
+      background: linear-gradient(180deg, rgba(238,244,251,0.72), rgba(248,251,253,0.32));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-head.center {
+      text-align: center;
+    }
+
+    .mini {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .section-head h3 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin-top: 10px;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card, .media-card, .contact-card, .info-card {
+      padding: 22px;
+    }
+
+    .card h4, .info-card h4 {
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .card p, .card li, .info-card p {
+      color: var(--muted);
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .check-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-2);
+    }
+
+    .media-box {
+      min-height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .media-box img, .media-box iframe, .media-box video, .media-box embed {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+
+    .media-fallback {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 20px;
+      background: linear-gradient(180deg, #f8fbff, #eef3f7);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 20px;
+    }
+
+    .gallery-grid .media-box:first-child {
+      min-height: 420px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: #eef3f8;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .lang-row {
+      display: grid;
+      gap: 12px;
+    }
+
+    .lang {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lang:last-child { border-bottom: none; }
+    .lang span { color: var(--muted); font-weight: 700; }
+
+    .contact-panel {
+      background: linear-gradient(135deg, var(--primary), #234f82);
+      color: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .contact-panel h4 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-panel p {
+      opacity: 0.92;
+      margin-bottom: 18px;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-card span {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer {
+      padding: 22px 0 36px;
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    
+    .section-head h2{
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+    .section-head p{
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .brand-badge{
+      box-shadow: 0 16px 34px rgba(21,95,157,0.20);
+      border-radius: 16px;
+    }
+    .nav {
+      min-height: 82px;
+    }
+    .nav-links {
+      gap: 20px;
+      font-size: 0.96rem;
+    }
+    .card, .media-card, .contact-card, .info-card{
+      overflow: hidden;
+    }
+    .info-card, .contact-card, .media-card{
+      padding: 28px;
+    }
+    .gallery-grid img{
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 1px solid rgba(215,228,242,0.95);
+      box-shadow: 0 18px 42px rgba(18,47,78,0.12);
+    }
+    .gallery-grid > *:first-child img{
+      min-height: 300px;
+    }
+    .timeline-item, .experience-item, .edu-item{
+      position: relative;
+    }
+    .label, .eyebrow, .section-kicker{
+      letter-spacing: 0.10em;
+    }
+    .modal-shell{
+      width: 84%;
+      height: 84%;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+    .modal-close{
+      position:absolute;
+      top:14px;
+      right:14px;
+      padding:10px 14px;
+      border:none;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:white;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:800;
+    }
+
+
+    
+    .media-box img{
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .video-fallback{
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      min-height: 360px;
+      background: linear-gradient(180deg, #eef4fb, #dde9f5);
+      border: 1px solid rgba(215,228,242,0.95);
+    }
+    .video-fallback img{
+      min-height: 360px;
+      filter: brightness(0.72);
+    }
+    .video-overlay{
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: white;
+      background: linear-gradient(180deg, rgba(16,39,62,0.10), rgba(16,39,62,0.40));
+    }
+    .video-overlay strong{
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .video-overlay span{
+      max-width: 42ch;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+    .play-badge{
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.26);
+      backdrop-filter: blur(8px);
+    }
+
+
+    
+    .pdf-download{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+      min-height:200px;
+      text-align:center;
+    }
+    .pdf-download a{
+      font-size:1rem;
+      padding:14px 26px;
+      border-radius:16px;
+    }
+
+
+    
+    .real-video-box{
+      background:#0f1720;
+      border-radius:24px;
+      overflow:hidden;
+      min-height:320px;
+    }
+    .real-video-box video{
+      width:100%;
+      display:block;
+      max-height:620px;
+      background:#0f1720;
+      border-radius:24px;
+    }
+    .doc-preview{
+      position:relative;
+      min-height:360px;
+      border-radius:24px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#f6f9fc,#edf3f9);
+      border:1px solid rgba(215,228,242,0.95);
+    }
+    .doc-sheet{
+      position:absolute;
+      inset:20px;
+      border-radius:18px;
+      background:white;
+      box-shadow:0 12px 34px rgba(16,39,62,0.08);
+      padding:20px;
+    }
+    .blur-sheet{
+      filter:blur(3px);
+      transform:scale(1.02);
+    }
+    .doc-line{
+      height:12px;
+      border-radius:999px;
+      background:#dde8f3;
+      margin-bottom:12px;
+    }
+    .doc-line.xl{width:72%; height:16px;}
+    .doc-line.lg{width:100%;}
+    .doc-line.md{width:84%;}
+    .doc-line.sm{width:56%;}
+    .doc-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    .doc-col{
+      background:#f8fbff;
+      border:1px solid #e2ebf4;
+      border-radius:14px;
+      padding:14px;
+    }
+    .doc-overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.30), rgba(255,255,255,0.82));
+    }
+    .overlay-badge{
+      display:inline-flex;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(21,95,157,0.10);
+      color:var(--primary);
+      font-weight:800;
+      font-size:0.82rem;
+      margin-bottom:14px;
+      border:1px solid rgba(21,95,157,0.10);
+    }
+    .doc-overlay p{
+      max-width:40ch;
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+    .compact-actions{
+      margin:0;
+      justify-content:center;
+    }
+    .compact-actions .btn{
+      min-height:48px;
+      padding:0 18px;
+    }
+
+
+    
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(233,180,201,0.24), transparent 26%),
+        radial-gradient(circle at left center, rgba(203,118,154,0.08), transparent 24%),
+        linear-gradient(180deg, #fffdfd 0%, #fff6fa 100%) !important;
+    }
+    .header {
+      background: rgba(255,255,255,0.88) !important;
+      box-shadow: 0 10px 24px rgba(193,118,151,0.04) !important;
+    }
+    .brand, .mini, .eyebrow, .meta-card strong, .contact-card strong, .pill, .overlay-badge { color: var(--primary) !important; }
+    .brand-badge, .btn-primary, .contact-panel, .modal-close {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)) !important;
+    }
+    .btn-primary { box-shadow: 0 18px 42px rgba(203,118,154,0.22) !important; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.98) !important;
+      color: var(--primary) !important;
+      border-color: var(--line) !important;
+    }
+    .meta-card, .portrait-wrap, .card, .media-card, .contact-card, .doc-preview {
+      border-color: var(--line) !important;
+      box-shadow: var(--shadow) !important;
+    }
+    .portrait-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,241,246,0.90)) !important;
+      border-radius: 36px !important;
+    }
+    .portrait-media {
+      background: linear-gradient(180deg, #fff5f9, #fdebf2) !important;
+      border-radius: 30px !important;
+    }
+    .meta-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,241,246,0.78)) !important;
+    }
+    .alt {
+      background: linear-gradient(180deg, rgba(255,241,246,0.72), rgba(255,250,252,0.36)) !important;
+    }
+    .media-box, .real-video-box, .doc-preview { border-radius: 24px !important; overflow: hidden; }
+    .real-video-box { background: #fff1f6 !important; }
+    .real-video-box video { background: #fff1f6 !important; }
+    .gallery-grid img, .media-box img {
+      border-radius: 24px !important;
+      border: 1px solid rgba(241,219,228,0.96) !important;
+      box-shadow: 0 18px 44px rgba(193,118,151,0.12) !important;
+    }
+    .soft-gallery {
+      grid-template-columns: 1.05fr 0.95fr 0.95fr !important;
+      gap: 22px !important;
+    }
+    .soft-gallery .media-box:first-child { min-height: 430px; }
+    .soft-gallery .media-card:nth-child(2) .media-box,
+    .soft-gallery .media-card:nth-child(3) .media-box { min-height: 350px; }
+    .check-list li::before {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)) !important;
+    }
+    .pill {
+      background: #fff3f8 !important;
+      border-color: var(--line) !important;
+    }
+    .doc-preview {
+      background: linear-gradient(180deg,#fff8fb,#fff0f5) !important;
+      border: 1px solid rgba(241,219,228,0.95) !important;
+    }
+    .doc-sheet { background: white !important; }
+    .doc-line { background: #f1dfe7 !important; }
+    .doc-col {
+      background: #fff8fb !important;
+      border-color: #f1dbe4 !important;
+    }
+    .overlay-badge {
+      background: rgba(203,118,154,0.11) !important;
+      border-color: rgba(203,118,154,0.10) !important;
+    }
+    .contact-panel {
+      border-radius: 30px !important;
+      box-shadow: 0 26px 64px rgba(193,118,151,0.18) !important;
+    }
+    .contact-panel p { opacity: 0.95; }
+
+
+    
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(235,184,205,0.26), transparent 24%),
+        radial-gradient(circle at left center, rgba(199,111,149,0.08), transparent 22%),
+        linear-gradient(180deg, #fffdfd 0%, #fff5f9 100%) !important;
+    }
+    .container {
+      width: min(var(--container), calc(100% - 44px));
+      margin: 0 auto;
+    }
+    .brand {
+      letter-spacing: -0.03em;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(199,111,149,0.22);
+    }
+    .nav-links {
+      gap: 20px;
+      font-size: 0.96rem;
+    }
+    .nav-links a {
+      position: relative;
+      transition: color .22s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      transition: width .22s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .eyebrow, .mini, .pill, .overlay-badge {
+      box-shadow: inset 0 0 0 1px rgba(199,111,149,0.08);
+    }
+    .eyebrow {
+      padding: 12px 17px !important;
+      margin-bottom: 24px !important;
+    }
+    .hero-grid > div:first-child {
+      animation: floatIn .75s ease both;
+    }
+    .hero-grid > div:last-child {
+      animation: floatIn .95s ease both;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .portrait-wrap {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.99), rgba(255,242,247,0.90)) !important;
+      border-radius: 38px !important;
+      padding: 20px !important;
+      box-shadow: 0 34px 84px rgba(182,108,145,0.18) !important;
+    }
+    .portrait-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 38px;
+      padding: 1px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(235,184,205,0.55));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .portrait-media {
+      border-radius: 30px !important;
+      overflow: hidden;
+    }
+    .portrait-media img {
+      transition: transform .5s ease;
+    }
+    .portrait-wrap:hover .portrait-media img {
+      transform: scale(1.03);
+    }
+    .card, .meta-card, .media-card, .contact-card, .info-card, .doc-preview {
+      border-radius: var(--radius) !important;
+      border: 1px solid rgba(239,215,226,0.94) !important;
+      box-shadow: var(--shadow) !important;
+      overflow: hidden;
+      position: relative;
+    }
+    .meta-card::before,
+    .card::before,
+    .media-card::before,
+    .contact-card::before,
+    .info-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent 40%);
+      pointer-events: none;
+    }
+    .section-head h3, .section-head h2, h3, h4 {
+      letter-spacing: -0.035em;
+    }
+    .lead {
+      line-height: 1.8;
+    }
+    .alt {
+      background: linear-gradient(180deg, rgba(255,241,246,0.76), rgba(255,250,252,0.34)) !important;
+      border-top: 1px solid rgba(239,215,226,0.82) !important;
+      border-bottom: 1px solid rgba(239,215,226,0.82) !important;
+    }
+    .gallery-grid {
+      gap: 24px !important;
+    }
+    .gallery-grid img, .media-box img {
+      transition: transform .45s ease, box-shadow .3s ease;
+      border-radius: 26px !important;
+      box-shadow: 0 20px 48px rgba(182,108,145,0.13) !important;
+    }
+    .media-card:hover img {
+      transform: scale(1.035);
+    }
+    .real-video-box video {
+      display: block;
+      width: 100%;
+      max-height: 640px;
+      border-radius: 26px;
+      box-shadow: 0 20px 54px rgba(182,108,145,0.12);
+    }
+    .doc-preview {
+      background: linear-gradient(180deg,#fff9fb,#fff1f6) !important;
+    }
+    .doc-overlay {
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.85)) !important;
+    }
+    .check-list li,
+    .timeline li,
+    .skills-grid li,
+    .contact-list li {
+      line-height: 1.75;
+    }
+    .contact-panel {
+      border-radius: 34px !important;
+      box-shadow: 0 30px 72px rgba(182,108,145,0.18) !important;
+      padding: 34px !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-panel::after {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 65%);
+      pointer-events: none;
+    }
+    .actions {
+      gap: 15px !important;
+    }
+    .soft-gallery {
+      grid-template-columns: 1.05fr 0.95fr 0.95fr !important;
+      gap: 24px !important;
+    }
+    .soft-gallery .media-card:first-child {
+      transform: translateY(-6px);
+    }
+    .soft-gallery .media-card:nth-child(2),
+    .soft-gallery .media-card:nth-child(3) {
+      transform: translateY(8px);
+    }
+    .footer {
+      border-top: 1px solid rgba(239,215,226,0.82);
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(10px);
+    }
+
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-2, .grid-3, .gallery-grid, .meta-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="#start" class="brand">
+        <span class="brand-badge">SM</span>
+        <span>Sophie Martin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#profil">Profil</a>
+        <a href="#erfahrung">Erfahrung</a>
+        <a href="#video">Video</a>
+        <a href="#bilder">Bilder</a>
+        <a href="#cv">Lebenslauf</a>
+        <a href="#anschreiben">Anschreiben</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Soft Care Portfolio für Deutschland</div>
+          <h1>Sophie Martin</h1>
+          <h2>Pflegefachfrau für Bewerbungen in Deutschland</h2>
+          <p>
+            Dieses Portfolio präsentiert Sophie Martin als engagierte und professionelle Pflegefachfrau für Deutschland. Der Aufbau legt den Fokus auf Wärme, Vertrauen und einen hochwertigen Eindruck.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#cv">Lebenslauf ansehen</a>
+            <a class="btn btn-secondary" href="#kontakt">Kontakt</a>
+          </div>
+          <div class="meta-row">
+            <div class="meta-card"><strong>Standort</strong><span>Casablanca, Marokko</span></div>
+            <div class="meta-card"><strong>Sprachen</strong><span>Arabisch, Französisch, Deutsch, Englisch</span></div>
+            <div class="meta-card"><strong>Fokus</strong><span>Pflege, Empathie, Patientenbetreuung</span></div>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-media">
+            <img src="nurse 2.png" alt="Porträt von Sophie Martin">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profil">
+      <div class="container">
+        <div class="section-head">
+          <span class="mini">Profil</span>
+          <h3>Professionelle Zusammenfassung</h3>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Über Sophie</h4>
+            <p>
+              Sophie Martin ist eine engagierte Pflegefachfrau mit praktischer Erfahrung in der Patientenbetreuung und einem klaren beruflichen Ziel: sich in einem professionellen Gesundheitsumfeld in Deutschland weiterzuentwickeln.
+            </p>
+            <p style="margin-top:12px;">
+              Dieses Portfolio verbindet ihre wichtigsten Unterlagen, ihre berufliche Ausrichtung und ihren persönlichen Auftritt in einer eleganten, glaubwürdigen Form.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Stärken</h4>
+            <ul class="check-list">
+              <li>Einfühlsame Unterstützung medizinischer Teams</li>
+              <li>Ruhiger, freundlicher und respektvoller Umgang mit Patienten</li>
+              <li>Bereitschaft zur sprachlichen und fachlichen Weiterentwicklung</li>
+              <li>Klar strukturierte, seriöse Selbstdarstellung</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="erfahrung">
+      <div class="container">
+        <div class="section-head">
+          <span class="mini">Erfahrung</span>
+          <h3>Praxis und Zielsetzung</h3>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Praktische Pflegeerfahrung</h4>
+            <p><strong>Krankenhaus Casablanca</strong></p>
+            <ul class="check-list">
+              <li>Unterstützung von Pflegekräften und medizinischem Personal</li>
+              <li>Betreuung und Begleitung von Patienten</li>
+              <li>Dokumentation und Vorbereitung medizinischer Materialien</li>
+              <li>Mitwirkung bei klinischen Abläufen und pflegerischen Aufgaben</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Berufliches Ziel</h4>
+            <p><strong>Pflegebereich in Deutschland</strong></p>
+            <ul class="check-list">
+              <li>Aufbau einer langfristigen Karriere im Pflegebereich</li>
+              <li>Vertiefung der Deutschkenntnisse</li>
+              <li>Integration in ein professionelles Krankenhausumfeld</li>
+              <li>Empathische und respektvolle Betreuung von Patienten</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+<section class="section" id="video">
+      <div class="container">
+        <div class="section-head center">
+          <span class="mini">Video</span>
+          <h3>Vorstellungsvideo</h3>
+          <p class="lead">Ein kurzes persönliches Video, das Motivation, Auftreten und Kommunikationsstil sichtbar macht.</p>
+        </div>
+        <div class="media-card">
+          <div class="media-box real-video-box">
+            <video controls preload="metadata" poster="nurse 2.png">
+              <source src="video nurse.mp4" type="video/mp4">
+              Ihr Browser unterstützt das Video-Format nicht.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    
+<section class="section alt" id="bilder">
+      <div class="container">
+        <div class="section-head center">
+          <span class="mini">Bilder</span>
+          <h3>Visuelle Präsentation</h3>
+          <p class="lead">Ein freundlicher, professioneller Eindruck mit Bildern aus dem pflegerischen Arbeitsumfeld.</p>
+        </div>
+        <div class="gallery-grid soft-gallery">
+          <div class="media-card">
+            <div class="media-box">
+              <img src="nurse 2.png" alt="Sophie Martin Porträt">
+            </div>
+          </div>
+          <div class="media-card">
+            <div class="media-box">
+              <img src="img 2.png" alt="Sophie Martin mit Patientin">
+            </div>
+          </div>
+          <div class="media-card">
+            <div class="media-box">
+              <img src="Img 3.png" alt="Sophie Martin bei medizinischer Arbeit">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    
+<section class="section" id="cv">
+      <div class="container">
+        <div class="section-head">
+          <span class="mini">CV</span>
+          <h3>Lebenslauf</h3>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Kurzüberblick</h4>
+            <ul class="check-list">
+              <li>Karim Benali – Casablanca, Marokko</li>
+              <li>Zertifikat Medizinische Assistenz</li>
+              <li>Bachelor Gesundheitsmanagement</li>
+              <li>Mehrsprachiges Profil mit Fokus auf Deutschland</li>
+            </ul>
+            <div class="actions" style="margin:18px 0 0;">
+              <a class="btn btn-primary" href="Sophie_CV_PREMIUM.pdf" target="_blank">Lebenslauf öffnen</a>
+              <a class="btn btn-secondary" href="Sophie_CV_PREMIUM.pdf" download>PDF herunterladen</a>
+            </div>
+          </div>
+          <div class="media-card">
+            <div class="doc-preview">
+              <div class="doc-sheet blur-sheet">
+                <div class="doc-line xl"></div>
+                <div class="doc-line md"></div>
+                <div class="doc-grid">
+                  <div class="doc-col">
+                    <div class="doc-line sm"></div>
+                    <div class="doc-line sm"></div>
+                    <div class="doc-line sm"></div>
+                    <div class="doc-line lg"></div>
+                    <div class="doc-line md"></div>
+                  </div>
+                  <div class="doc-col">
+                    <div class="doc-line sm"></div>
+                    <div class="doc-line lg"></div>
+                    <div class="doc-line md"></div>
+                    <div class="doc-line sm"></div>
+                    <div class="doc-line md"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="doc-overlay">
+                <div class="overlay-badge">1. Seite Vorschau</div>
+                <p>Aus Datenschutz- und Qualitätsgründen wird nur eine stilisierte Vorschau gezeigt.</p>
+                <div class="actions compact-actions">
+                  <a class="btn btn-primary" href="Sophie_CV_PREMIUM.pdf" target="_blank">Vollständig öffnen</a>
+                  <a class="btn btn-secondary" href="Sophie_CV_PREMIUM.pdf" download>Herunterladen</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    
+<section class="section alt" id="anschreiben">
+      <div class="container">
+        <div class="section-head">
+          <span class="mini">Anschreiben</span>
+          <h3>Bewerbungsschreiben</h3>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Zusammenfassung</h4>
+            <p>
+              Das Anschreiben positioniert Sophie für eine Tätigkeit als Pflegefachfrau und betont Motivation, Verantwortungsbewusstsein und die Bereitschaft, sich in das deutsche Gesundheitswesen zu integrieren.
+            </p>
+            <p style="margin-top:12px;">
+              Inhaltlich liegt der Schwerpunkt auf Patientenbetreuung, Teamarbeit, Lernbereitschaft und professionellem Auftreten.
+            </p>
+            <div class="actions" style="margin:18px 0 0;">
+              <a class="btn btn-primary" href="Sophie_Cover_Letter.pdf" target="_blank">Anschreiben öffnen</a>
+              <a class="btn btn-secondary" href="Sophie_Cover_Letter.pdf" download>PDF herunterladen</a>
+            </div>
+          </div>
+          <div class="media-card">
+            <div class="doc-preview letter-preview">
+              <div class="doc-sheet blur-sheet">
+                <div class="doc-line xl"></div>
+                <div class="doc-line md"></div>
+                <div class="doc-line sm"></div>
+                <div class="doc-line lg"></div>
+                <div class="doc-line lg"></div>
+                <div class="doc-line lg"></div>
+                <div class="doc-line md"></div>
+              </div>
+              <div class="doc-overlay">
+                <div class="overlay-badge">1. Seite Vorschau</div>
+                <p>Das vollständige Anschreiben lässt sich mit einem Klick separat öffnen oder herunterladen.</p>
+                <div class="actions compact-actions">
+                  <a class="btn btn-primary" href="Sophie_Cover_Letter.pdf" target="_blank">Vollständig öffnen</a>
+                  <a class="btn btn-secondary" href="Sophie_Cover_Letter.pdf" download>Herunterladen</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="ausbildung">
+      <div class="container">
+        <div class="section-head">
+          <span class="mini">Ausbildung</span>
+          <h3>Akademischer Hintergrund</h3>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Medizinische Ausbildung</h4>
+            <ul class="check-list">
+              <li>Zertifikat Medizinische Assistenz</li>
+              <li>Institut für Gesundheit Casablanca</li>
+              <li>Grundlagen der medizinischen Unterstützung</li>
+              <li>Praxisorientierte Vorbereitung auf den Pflegebereich</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Studium</h4>
+            <ul class="check-list">
+              <li>2020 – 2023</li>
+              <li>Bachelor Gesundheitsmanagement</li>
+              <li>Universität Casablanca</li>
+              <li>Fachlicher Hintergrund für eine Karriere im Gesundheitswesen</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="kompetenzen">
+      <div class="container">
+        <div class="section-head">
+          <span class="mini">Kompetenzen</span>
+          <h3>Fähigkeiten und Sprachen</h3>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Fachliche Kompetenzen</h4>
+            <div class="skill-pills">
+              <span class="pill">Patientenbetreuung</span>
+              <span class="pill">Empathie</span>
+              <span class="pill">Pflegepraxis</span>
+              <span class="pill">Teamarbeit</span>
+              <span class="pill">Sorgfalt & Kommunikation</span>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Sprachen</h4>
+            <div class="lang-row">
+              <div class="lang"><strong>Arabisch</strong><span>Muttersprache</span></div>
+              <div class="lang"><strong>Deutsch</strong><span>A2–B1</span></div>
+              <div class="lang"><strong>Englisch</strong><span>Gut</span></div>
+              <div class="lang"><strong>Französisch</strong><span>Fließend</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontakt">
+      <div class="container grid-2">
+        <div class="contact-panel">
+          <h4>Kontakt</h4>
+          <p>Dieses Portfolio dient als professioneller digitaler Bewerbungsauftritt für Sophie Martin im deutschen Gesundheitswesen.</p>
+          <a class="btn btn-secondary" href="mailto:sophie.martin.care@gmail.com">E-Mail senden</a>
+        </div>
+        <div style="display:grid;gap:16px;">
+          <div class="contact-card"><strong>Email</strong><span>sophie.martin.care@gmail.com</span></div>
+          <div class="contact-card"><strong>Telefon</strong><span>+212 600 000 000</span></div>
+          <div class="contact-card"><strong>Standort</strong><span>Casablanca, Marokko</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>© 2026 Sophie Martin • Soft Care Portfolio</span>
+      <span>Hochwertiger Präsentationsstil für Bewerbungen in Deutschland</span>
+    </div>
+  </footer>
+
+
+</div>
+
+
+
+<script>
+
+</script>
+
+</body>
+</html>
